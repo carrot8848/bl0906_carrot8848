@@ -95,7 +95,7 @@ BASE_CONFIG_SCHEMA = cv.Schema({
     cv.Optional(CONF_CHIP_MODEL, default="bl0906"): cv.enum(CHIP_MODELS, lower=True),
 
     cv.Required(CONF_INSTANCE_ID): cv.hex_uint32_t,
-    cv.Optional(CONF_FREQ_ADAPT, default="off"): cv.enum(FREQ_ADAPT_MODES, lower=True),
+    cv.Optional(CONF_FREQ_ADAPT, default="auto"): cv.enum(FREQ_ADAPT_MODES, lower=True),
     cv.Optional(CONF_VOLTAGE_SAMPLING_MODE, default="transformer"): cv.enum(VOLTAGE_SAMPLING_MODES, lower=True),
     cv.Optional(CONF_TRANSFORMER_RATIO, default=2000.0): cv.All(
         cv.positive_float,

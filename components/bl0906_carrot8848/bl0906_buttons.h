@@ -25,7 +25,7 @@ class BL0906ActionButton : public button::Button, public Component {
   void press_action() override {
     switch (this->action_) {
       case Bl0906ButtonAction::RESET_ENERGY:
-        this->parent_->reset_energy_data();
+        this->parent_->reset_energy_data(true);  // 同时清零芯片硬件脉冲计数
         break;
       case Bl0906ButtonAction::SAVE_ENERGY:
         this->parent_->save_energy_data();

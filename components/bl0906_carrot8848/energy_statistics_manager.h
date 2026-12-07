@@ -66,6 +66,11 @@ public:
 
   void diagnose_energy_statistics();
 
+  // 电量清零时同步调用：把各周期起点CF、昨日CF差值和当前CF一并归零。
+  // 否则起点CF大于清零后的当前CF，calculate_energy_for_period 会按回绕补偿
+  // 输出约 2^32/Ke 的异常电量
+  void reset_statistics();
+
 private:
   BL0906Carrot8848* parent_;
   esphome_time::RealTimeClock *time_component_{nullptr};

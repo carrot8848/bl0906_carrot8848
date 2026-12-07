@@ -171,7 +171,9 @@ class BL0906_API BL0906Carrot8848 : public PollingComponent {
   void setup_energy_persistence();
   void save_energy_data();
   void load_energy_data();
-  void reset_energy_data();
+  // reset_hardware=true（按钮"清空电量"使用）：先通过芯片软复位清零硬件脉冲计数，累计电量从 0 开始；
+  // false（启动时 NVS 无有效数据的兜底路径）：保留芯片当前计数，避免丢失断电前的电量
+  void reset_energy_data(bool reset_hardware = false);
 
   uint32_t calculate_data_checksum(const EnergyPersistenceData& data);
   bool validate_persistence_data(const EnergyPersistenceData& data, const char* context);  // "save"查合理性,"load"加查magic/version/id/checksum
@@ -324,12 +326,23 @@ class BL0906_API BL0906Carrot8848 : public PollingComponent {
   static constexpr uint32_t SAFE_HEAP_THRESHOLD = 30720;      // 30KB
 
  private:
+  // 电网频率适配（在 loop() 中非阻塞推进，避免阻塞 setup/框架启动）
+  void handle_frequency_adaptation_();
+
+  bool freq_adapt_pending_{false};
+  uint8_t freq_adapt_phase_{0};      // 0=首次检测, 1=切换 60Hz 后复测
+  uint8_t freq_adapt_attempts_{0};   // 当前阶段已采样次数
+  uint8_t freq_adapt_valid_{0};      // 当前阶段有效采样数
+  float freq_adapt_sum_{0.0f};
+  uint32_t freq_adapt_due_ms_{0};
+
   float detect_grid_frequency();
   bool set_ac_frequency_mode(bool is_60hz);
   uint32_t read_mode2_register();
   bool write_mode2_register(uint32_t value);
 
   bool write_register_24bit(uint8_t address, uint32_t value);
+  bool reset_hardware_energy_counters_();
 };
 
 }  // namespace bl0906_carrot8848
