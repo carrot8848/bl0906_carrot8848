@@ -28,7 +28,7 @@
 
 ## 支持的平台
 
-预编译库已为以下 ESP-IDF 目标构建（ESP-IDF v5.5.5）：
+预编译库已为以下 ESP-IDF 目标构建（ESP-IDF v6.1.1）：
 
 | 目标 | 状态 |
 |------|------|
@@ -68,9 +68,15 @@ external_components:
 
 ## 版本兼容性
 
-- **ESPHome**: 2026.8.0 及以上（实测 2026.8.2 / 2026.9.1 编译通过）
-- **ESP-IDF**: v5.x（建议使用 ESPHome 捆绑版本）
+- **ESPHome**: 2026.12.0 及以上（实测 2026.12.1 完整编译通过）
+- **ESP-IDF**: v6.1.x（ESPHome 2026.12 起默认捆绑的版本）
 - **Arduino**: 不支持（仅支持 ESP-IDF 框架）
+
+> 预编译库使用 ESPHome 2026.12 新增的日志接口，在 2026.11.x 及更早版本上会链接失败
+> （`undefined reference to esphome::esp_log_str_`），请先升级 ESPHome。
+>
+> 升级固件前请先将 Home Assistant 升级到 2026.9.0 及以上：ESPHome 2026.12 起实体键
+> 由实体名称生成，旧版 HA 会把实体删除重建并连带删除统计类 helper。
 
 ## 问题反馈
 
